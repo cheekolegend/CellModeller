@@ -277,8 +277,8 @@ if __name__ == '__main__':
                        #sampler=pyabc.sampler.SingleCoreSampler()
                        )
     db_path = "results.db"
-    abc.new("sqlite:///" + db_path, observation)
-    #abc.load("sqlite:///" + db_path, abc_id=0, observed_sum_stat=observation)
+    #abc.new("sqlite:///" + db_path, observation)
+    abc.load("sqlite:///" + db_path, abc_id=1, observed_sum_stat=observation)
     
     # Run
     history = abc.run(minimum_epsilon=0.001, 

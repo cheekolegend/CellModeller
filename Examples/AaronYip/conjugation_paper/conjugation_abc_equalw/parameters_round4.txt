@@ -1,0 +1,17 @@
+Round 4 calibration (new params, 2026)
+
+Mean conj_freq: 0.4666584370681982
+Std conj_freq: 0.23477116435159667
+Mean delay: 1.0662498471335646
+Std delay: 0.35056433616704163
+Mean m_max: 2.87199482454818
+Std m_max: 0.8759297859683696
+Mean t_half: 0.4704156261701676
+Std t_half: 0.2360312406745119
+Mean death_rate_donor: 0.4178716932868436
+Std death_rate_donor: 0.06770591563572849
+Mean death_rate_trans: 0.31683281883682973
+Std death_rate_trans: 0.11073699534229038
+Mean death_rate_recip: 0.09847971777290548
+Std death_rate_recip: 0.050286708436555576
+

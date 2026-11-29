@@ -1,3 +1,7 @@
+'''
+Updated in 2026 with corrected single-cell parameters
+'''
+
 import os
 import ast
 import random
@@ -50,8 +54,8 @@ death_rate_trans = 0.3 #0.2 # deaths per donor per hour
 death_delay = [0.5, 3] # h
 
 # Single-cell properties
-div_len_stats = {"donor": {"scale": 2.406459745720652, "shape": 0.42601771988713844, "loc": -0.04172547958959558}, "recip": {"scale": 3.815676440941102, "shape": 0.5041533396839497, "loc": 0.24137414729843287}, "trans": {"scale": 4.653243452922401, "shape": 0.4701909049349248, "loc": -0.22373214746568143}}
-growthRate_stats = {"donor": {"mu": 0.49573136108114246, "std": 0.37547052570799827}, "recip": {"mu": 0.5634495694201387, "std": 0.40053660093269366}, "trans": {"mu": 0.580504425262798, "std": 0.41313222050938087}}
+div_len_stats = {"donor": {"scale": 1.4983638042456797, "shape": 0.6754602877639226, "loc": 0.680731668354021}, "recip": {"scale": 3.4748836224088286, "shape": 0.47783795502089477, "loc": 0.26545390991120194}, "trans": {"scale": 5.4053947781680876, "shape": 0.3582352853826788, "loc": -1.2923315607204202}}
+growthRate_stats = {"donor": {"mu": 0.6773353755930102, "std": 0.47032545483876}, "recip": {"mu": 0.7381742801728708, "std": 0.44677259269581326}, "trans": {"mu": 0.7480975258164282, "std": 0.45797957456567795}}
 min_growthRate = 0
 min_div_length = 1.5
 

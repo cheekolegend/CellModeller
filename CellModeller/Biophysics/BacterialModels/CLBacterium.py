@@ -733,7 +733,7 @@ class CLBacterium:
         da = numpy.array(state.dir)
         state.ends = (pa-da*state.length*0.5, pa+da*state.length*0.5)
         # Length vel is linearisation of exponential growth
-        self.cell_growth_rates[i] = state.growthRate*state.length
+        self.cell_growth_rates[i] = state.growthRate*(state.length + 2*state.radius) # INCLUDING RADIUS IN LENGTH FOR GROWTH RATES FROM EXPERIMENTAL DATA -AY
 
 
     def update_grid(self):

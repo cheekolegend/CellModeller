@@ -193,13 +193,13 @@ if __name__ == "__main__":
     cellmodeller_module = "conjugation_abc.py"
     scenes = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18]
       
-    parameters = {'conj_freq': 0.5142786401713151,
-                  'delay': 0.6288688280654475,
-                  'm_max': 3.0371970337762533,
-                  't_half': 0.5001704428814664,
-                  'death_rate_donor': 0.31819885071066445,
-                  'death_rate_trans': 0.26802855404172576,
-                  'death_rate_recip': 0.06508671512237757
+    parameters = {'conj_freq': 0.4153414950730858,
+                  'delay': 0.6884078556833173,
+                  'm_max': 3.324777322263869,
+                  't_half': 0.4675669966931965,
+                  'death_rate_donor': 0.3696407064104853,
+                  'death_rate_trans': 0.2785255720070472,
+                  'death_rate_recip': 0.09983553428934462
                   }
       
     # Initialize storage

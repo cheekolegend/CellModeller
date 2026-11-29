@@ -1,0 +1,17 @@
+Round 3 calibration:
+
+Mean conj_freq: 0.4153414950730858
+Std conj_freq: 0.24605534954833314
+Mean delay: 0.6884078556833173
+Std delay: 0.3408092241378449
+Mean m_max: 3.324777322263869
+Std m_max: 0.8710103159509273
+Mean t_half: 0.4675669966931965
+Std t_half: 0.28345238606447015
+Mean death_rate_donor: 0.3696407064104853
+Std death_rate_donor: 0.08621100184849671
+Mean death_rate_trans: 0.2785255720070472
+Std death_rate_trans: 0.12112154411665829
+Mean death_rate_recip: 0.09983553428934462
+Std death_rate_recip: 0.04732587551313702
+

@@ -39,7 +39,7 @@ def plot_1d(history, limits, key, xlabel=None, **kwargs):
     xmax = limits[key][1]
     
     fig = plt.figure(figsize=(4,3))
-    #fig = plt.figure(figsize=(4,6)) # for creating the legend
+    fig = plt.figure(figsize=(4,6)) # for creating the legend
    
     #Plot prior distributions
     y = 1/(xmax-xmin) # uniform prior is equal to 1/max(param) for each parameter 
@@ -68,7 +68,7 @@ def plot_1d(history, limits, key, xlabel=None, **kwargs):
         plt.xlabel(xlabel)
     ax.set_ylabel("")
     ax.set_ylim(bottom=0)
-    #ax.legend(loc='upper center', bbox_to_anchor=(0.5, 1.2), ncol=3, prop={'size': 12}) # for creating legend          
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, 1.2), ncol=3, prop={'size': 12}) # for creating legend          
     plt.savefig("%s_1D_KDE-t=%s.svg" % (key,t), bbox_inches='tight', dpi=300)
     
 def plot_epsilons(history):
@@ -80,11 +80,38 @@ def plot_epsilons(history):
     ax = plt.gca()
     ax.plot(x, eps, 'ko-')
     ax.set_xlabel("Calibration Round")
-    ax.set_ylabel("Error")
+    ax.set_ylabel(r"Acceptance Threshold ($\varepsilon$)")
     ax.set_ylim(bottom=0)
     plt.xticks(x)
     fig.set_tight_layout(True)
     plt.savefig("epsilons.svg")
+    
+def plot_distance(history):
+    rounds, mean_dist, std_dist = [], [], []
+    for t in range(history.max_t + 1):
+        # weighted particles + their recorded distances for generation t
+        _, w = history.get_distribution(m=0, t=t)
+        pop = history.get_population(t=t)
+        distances = np.array([p.distance for p in pop.particles])
+        weights = np.array([p.weight for p in pop.particles])
+
+        # weighted mean is the statistically correct summary (particles carry weights)
+        wmean = np.average(distances, weights=weights)
+        wstd = np.sqrt(np.average((distances - wmean)**2, weights=weights))
+
+        rounds.append(t+1)
+        mean_dist.append(wmean)
+        std_dist.append(wstd)
+    
+    fig = plt.figure(figsize=(4,3))
+    ax = plt.gca()
+    ax.errorbar(rounds, mean_dist, yerr=std_dist, fmt='ko-')
+    ax.set_xlabel("Calibration Round")
+    ax.set_ylabel("Distance to \nExperimental Data")
+    ax.set_ylim(bottom=0)
+    plt.xticks(rounds)
+    fig.set_tight_layout(True)
+    plt.savefig("distances.svg")
     
 def plot_data_populations(sum_stat, weight, ax, **kwargs):
     """Plot a single trajectory"""
@@ -233,16 +260,41 @@ if __name__ == '__main__':
     for key in limits.keys():
         plot_1d(history, limits, key, xlabel=xlabels[key])
 
-    ### Epsilons ###
+    ### Epsilons and distance ###
     plot_epsilons(history)
+    plot_distance(history)
     
     ### Statistics for parameters ###
-    #df, w = history.get_distribution(t=3)
-    df, w = history.get_distribution() # Stats for final calibration round
+    df, w = history.get_distribution(t=2) # calibration round = t+1
+    #df, w = history.get_distribution() # Stats for final calibration round
     for key in limits.keys():
         array = df[key].to_numpy()
         print(f'Mean {key}: {np.average(array, weights=w)}')
         print(f'Std {key}: {df[key].std()}')
+        
+    ### Plots of std for each parameter ###
+    for key in limits.keys():
+        std_list = []
+        
+        # Append stds to list
+        for t in range(0, history.n_populations, 1):
+            df, w = history.get_distribution(t=t)
+            array = df[key].to_numpy()
+            std = df[key].std()
+            std_list.append(std)
+               
+        # Plot std for parameter
+        fig = plt.figure(figsize=(4,3))
+        x = np.arange(1, history.max_t + 2)
+        ax = plt.gca()
+        ax.plot(x, std_list, 'ko-')
+        ax.set_xlabel("Calibration Round")
+        ax.set_ylabel(f"Standard Deviation\n({xlabels[key]})")
+        ax.set_ylim(bottom=0)
+        plt.xticks(x)
+        fig.set_tight_layout(True)
+        plt.savefig(f"std_{xlabels[key]}.svg")
+    
 
     '''
     ### Accepted runs ###
