@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<VTKFile type="vtkMultiBlockDataSet" version="1.0" byte_order="LittleEndian" header_type="UInt32" compressor="vtkZLibDataCompressor">
+  <vtkMultiBlockDataSet>
+    <DataSet index="0" file="geometry_source9965T0000/geometry_source9965T0000_0_0.vtp"/>
+  </vtkMultiBlockDataSet>
+  <FieldData>
+    <DataArray type="Int32" Name="vtkGeometryRepresentationMultiBlockMaker" NumberOfTuples="0" format="binary" RangeMin="1e+299" RangeMax="-1e+299">
+      AAAAAACAAAAAAAAA
+    </DataArray>
+  </FieldData>
+</VTKFile>
